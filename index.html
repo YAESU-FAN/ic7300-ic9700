@@ -156,7 +156,11 @@ IC7300,IC9700用のコントロールアプリを作ってみたよ。<br>
 <dt>作成者</dt><dd>すっきやねん大阪びりけんあべのハルカス</dd>
 <dt>制作協力＆技術支援</dt><dd><span>昆布とその一味、</span><span>せとやまだくんたち、</span><span>南区の呑兵衛なかま、</span><span>ペントハウスの住人達</span></dd>
 </dl></section>
-<footer>IC-7300 / IC-9700 Controller <a href="#">ページ上部へ ↑</a></footer>
+<footer>IC-7300 / IC-9700 Controller <a href="#">ページ上部へ ↑</a><button id="ga-prefs" type="button">アクセス解析の設定</button></footer>
+<aside hidden id="ga-choice" aria-label="アクセス解析への同意" style="position:fixed;z-index:90;bottom:12px;right:3%;width:min(420px,94%);padding:18px;background:#101c28;border:1px solid #63768a;border-radius:10px;max-height:70vh;overflow:auto">
+<strong>アクセス解析へのご協力</strong>
+<p style="font-size:14px;margin:6px 0">許可するとGoogle AnalyticsがCookieを使って訪問経路や動画の再生、PDFのクリックを集計します。選択はページ下部で変更できます。<a style="text-decoration:underline" href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのデータ利用</a></p>
+<button id="ga-yes" type="button">許可する</button> <button id="ga-no" type="button">許可しない</button></aside>
 <dialog><img alt="運用画面の拡大"><button>閉じる ×</button></dialog>
 <script>
 const dialog=document.querySelector('dialog')
@@ -166,4 +170,41 @@ document.querySelectorAll('figure img').forEach(img=>{
  img.onkeydown=e=>{if(e.key==='Enter')img.click()}
 })
 dialog.onclick=()=>dialog.close()
+</script><script>
+(()=>{
+ const id='G-82WDLTYKKM'
+ if(!/^G-[A-Z0-9]+$/.test(id)||location.protocol!=='https:')return
+ const key='radio-analytics-v1',box=document.getElementById('ga-choice'),prefs=document.getElementById('ga-prefs')
+ let active=false
+ function remember(value){try{localStorage.setItem(key,value)}catch{}}
+ function saved(){try{return localStorage.getItem(key)}catch{return null}}
+ function start(){
+  if(active)return
+  active=true
+  window.dataLayer=window.dataLayer||[]
+  function gtag(){window.dataLayer.push(arguments)}
+  gtag('consent','default',{ad_storage:'denied',ad_personalization:'denied',ad_user_data:'denied',analytics_storage:'granted'})
+  gtag('js',new Date())
+  let ref=''
+  try{ref=new URL(document.referrer).origin}catch{}
+  gtag('config',id,{page_location:location.origin+location.pathname,page_referrer:ref,allow_google_signals:false,allow_ad_personalization_signals:false})
+  const tag=document.createElement('script')
+  tag.async=true
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id
+  document.head.append(tag)
+  for(const video of document.querySelectorAll('video')){
+   const params={video_title:video.getAttribute('aria-label'),video_url:video.src}
+   let started=false
+   video.addEventListener('playing',()=>{if(!started){gtag('event','video_start',params);started=true}})
+   video.addEventListener('ended',()=>{gtag('event','video_complete',params);started=false})
+  }
+  document.querySelectorAll('a[href$=".pdf"]').forEach(a=>a.addEventListener('click',()=>gtag('event','pdf_open',{file_name:a.getAttribute('href')})))
+ }
+ prefs.onclick=()=>{box.hidden=false;box.querySelector('button').focus()}
+ document.getElementById('ga-yes').onclick=()=>{remember('yes');box.hidden=true;start()}
+ document.getElementById('ga-no').onclick=()=>{remember('no');box.hidden=true;if(active){window['ga-disable-'+id]=true;location.reload()}}
+ if(saved()==='yes')start()
+ else if(saved()!=='no')box.hidden=false
+})()
+
 </script></html>
