@@ -17,9 +17,11 @@
 
 ### IC-9700から送った声は、どう聞こえる？
 
-**[C4FM送信とローカル局での受信を動画で確認する](https://yaesu-fan.github.io/ic7300-ic9700/c4fmsend.mp4)**
+**[C4FMの近距離受信試験を見る](https://yaesu-fan.github.io/ic7300-ic9700/c4fmsend.mp4)**
 
-マイクの音声から、PCがC4FMのフレームと変調波形を生成します。その波形をUSB音声経由でIC-9700に送り、DN（V/D2）で送信します。開発時にはFT5DとFTM-300Dで受信を試験しました。
+マイクの音声から、PCがC4FMのフレームと変調波形を生成します。その波形をUSB音声経由でIC-9700に送り、DN（V/D2）で送信します。
+
+IC-9700のアンテナ端子にダミーロードを接続し、C4FMで送信しました。受信には、開発者所有のFT5DとMYクラブノード用のFTM-300Dを使用。どちらもIC-9700から30 cm以内に置き、漏れ電波を受信しました。
 
 ### IC-7300でFreeDVの同期を追う
 
@@ -50,7 +52,7 @@ IC-7300のC4FM送受信とDMR受信は開発予定で、提供時期は未定で
 | --- | --- |
 | [実機とPCの連動](https://yaesu-fan.github.io/ic7300-ic9700/intro.mp4) | 無線機とPCを並べた運用風景 |
 | [DMR受信](https://yaesu-fan.github.io/ic7300-ic9700/dmr.mp4) | IC-9700でタイムスロット、カラーコード、送信元と宛先のIDを確認 |
-| [WIRES-X](https://yaesu-fan.github.io/ic7300-ic9700/wires.mp4) | ノードに接続先を問い合わせてルーム情報を確認 |
+| [WIRES-X](https://yaesu-fan.github.io/ic7300-ic9700/wires.mp4) | ノードに接続先を問い合わせてルーム情報を確認。[接続・切断試験の条件（PDF）](IC9700_Node_Test.pdf) |
 | [FT8交信](https://yaesu-fan.github.io/ic7300-ic9700/ft8.mp4) | 15秒ごとの受信メッセージと送信履歴を左右に表示 |
 | [CWデコード](https://yaesu-fan.github.io/ic7300-ic9700/cw.mp4) | 受信したモールス信号を文字で読む |
 | [CW送信](https://yaesu-fan.github.io/ic7300-ic9700/cwsend.mp4) | PCのキーボードから電文を送信 |
